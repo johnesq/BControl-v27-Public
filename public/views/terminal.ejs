@@ -1,0 +1,187 @@
+<!doctype html>
+<html>
+
+<head>
+
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!--<meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <link rel="stylesheet" type="text/css" href="./css/terminal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"> </script>
+  <script src="
+https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js
+"></script>
+
+
+  <script language="JavaScript" src="http://www.geoplugin.net/javascript.gp" type="text/javascript"></script>
+  <title> Bcontrol Terminal v2.0 </title>
+  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+  <link href="https://unpkg.com/bootstrap-table@1.18.3/dist/bootstrap-table.min.css" rel="stylesheet">
+
+  <script src="https://unpkg.com/bootstrap-table@1.18.3/dist/bootstrap-table.min.js"></script>
+  <script
+    src="https://unpkg.com/bootstrap-table@1.18.3/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.18.3/extensions/filter-control/utils.min.js"></script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+  <link rel='stylesheet' id='owl.carousel-css'
+    href='https://www.carlosincendio.cl/wp-content/themes/drive/css/themecss/owl.carousel.css?ver=6.3.2' media='all' />
+  <script src="https://kit.fontawesome.com/967ca78447.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+  <div class="justify-content-center  col-12 col-sm ">
+    <nav class="navbar justify-content-center mt-4 navbar-expand-lg navbar-light">
+      <a class="navbar-brand" href="#">
+        <img src="img/bcs-logo.png" alt="" style="width:180px;">
+      </a>
+
+      <ul class="navbar-nav justify-content-left">
+        <li class="nav-item">
+          <a class="nav-link justify-content-right" " href=" /logout"><button type="button"
+              class="btn btn-outline-info btn-sm"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+          </a>
+        </li>
+        <% if (user.role=="Admin" ) { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/register">Crear Usuario</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/update">Actualizar Usuario</a>
+          </li>
+          <% } %>
+      </ul>
+    </nav>
+
+  </div>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col col-12"> <i class="fa-solid fa-signal fa-beat-fade" style="color: #008000;margin-left: 10px;"></i>
+        STATUS: ONLINE
+      </div>
+    </div>
+    <!-- -->
+    <div class="row" style="margin-bottom: 1rem; background-color:#008000; margin: 4px; border-radius: 8px;">
+      <div class="col-xs-12 col-md-12 mt-5 ">
+        <div tabindex="0" class="terminal" id="terminal"> </div>
+      </div>
+    </div>
+    <!--  -->
+    <div class="row">
+      <div class="col-xs-12 col-md-12 mt-12 mt-4">
+        <b>Seleccione Identificador de Central:</b>
+        <button type="button" class="btn btn-sm btn-light btn-block " data-toggle="tooltip" data-placement="top"
+          title="Identificador de Central">
+          <select id="central" type="button" class="selectpicker" data-size="5">
+            <% if (terminals && terminals.length) { %>
+              <% terminals.forEach((e)=> { %>
+                <option value=<%=e.central_id + "|" + user.client_id + "|" + e.ip_address +"|"+ user.phone %>>
+                  <%= e.central_id %>
+                </option>>
+                <% }) %>
+                  <% } %>
+          </select>
+        </button>
+
+        <div class="row">
+
+          <!--botones-->
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="hist"><i
+                class="fa-solid fa-clock fa-2xl"></i><br><br>Historial</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="mant"><i class="fa-solid fa-wrench fa-2xl"></i>
+              <br><br>Mantenimiento</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="f1"><i class="fa-solid fa-eye fa-2xl"></i> <br><br>
+              Lee Status</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="f2"><i class="fa-solid fa-pen-to-square fa-2xl"></i>
+              <br><br>Altera Status</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="confirmar"><i
+                class="fa-solid fa-circle-check fa-2xl"></i><br><br>Confirmar</button>
+          </div>
+        <!--  <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="evac"><i
+                class="fa-solid fa-arrow-right-from-bracket fa-2xl"></i><br><br>Evacuar</button>
+          </div>-->
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="silenciar"><i
+                class="fa-solid fa-volume-xmark fa-2xl"></i> <br><br>Silenciar</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="rearm"><i class="fa-solid fa-shield fa-2xl"></i>
+              <br><br> Rearmar</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-light bot-new" type="button" id="version"><i
+                class="fa-solid fa-code-branch fa-2xl"></i> <br><br>Versión</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-success bot-new" type="button" id="connect"><i
+                class="fa-solid fa-power-off fa-2xl"></i> <br><br>Conectar</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-info bot-new" type="button" id="clean"><i class="fa-solid fa-eraser fa-2xl"></i>
+              <br><br>Limpiar</button>
+          </div>
+          <div class="col col-6 col-xl-3 mb-2">
+            <button class="btn btn-danger bot-new" type="button" id="disc"><i
+                class="fa-solid fa-arrow-right-from-bracket fa-2xl"></i><br><br> Salir</button>
+          </div>
+          <!--end botones-->
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xs-10 col-md-10 p-3">
+      <div class="tbodyDiv">
+        <div class="table-responsive-xxs">
+          <table id="table" data-filter-control="true" class="table table-bordered table-striped table-hover">
+            <thead class="sticky-top table-light">
+              <tr>
+                <th data-field="id" data-filter-control="select">Central</th>
+                <th data-field="alias" data-filter-control="select">Alias</th>
+                <th data-field="fecha" data-filter-control="input">Fecha</th>
+                <th data-field="evento" data-filter-control="input">Falla/Evento/Dirección</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"> </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!--powered-->
+  <div class="row">
+    <div class="col col-12">
+      <p class="text-center">
+        <a href="https://www.ckdevelopmentsecurity.com" target="_blank" style="text-decoration: none;color:#c0c0c0">
+          Powered by CK Development Security</a>
+      </p>
+    </div>
+  </div>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.9.0-beta.34/lib/xterm-addon-fit.min.js"></script>
+<script src="js/script.js"></script>
+
+
+</html>

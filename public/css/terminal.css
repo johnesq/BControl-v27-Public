@@ -1,0 +1,60 @@
+
+body {
+    height: 100%;
+    background: #219eda;
+    }
+
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+.container {
+   background-color: #fff;
+}
+
+.tbodyDiv{
+    max-height: clamp(15em,100vh,570px);
+    overflow: auto;
+}
+
+.custom {
+    width: 124px !important;
+}
+
+.custom2 {
+    min-width: 240px ;
+    max-width: 124px ;
+    min-height: 80px;
+}
+
+
+#custom-alert {
+             background-color: #f10044; 
+             border: 1px solid #aaa; 
+             position: relative;
+             width: 250px; 
+             left: 50%;
+             top: 20%;
+             margin-bottom: 50%;
+             margin-left: -100px; 
+             box-sizing: border-box; 
+             text-align: center;
+
+}
+.card-body {
+color: "black"
+             background-color: #000;
+}
+.bot-new {
+    width: 100%  !important;
+    padding: 15px !important;
+    text-align: left !important;
+}

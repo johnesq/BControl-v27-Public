@@ -4,6 +4,9 @@ Base de código para monitoreo de centrales de incendio.
 
 ## Preparación
 
-Instalar dependencias con `npm install`. Configurar las variables de `.env.example` en un archivo `.env` local y revisar la configuración de paneles antes de ejecutar `node app.js`.
+1. Instalar Node.js y ejecutar `npm install`.
+2. Copiar `.env.example` a `.env` y configurar las variables según el entorno.
+3. Ejecutar `npm run build` para generar los recursos de interfaz.
+4. Revisar la configuración de centrales antes de ejecutar `node app.js`.
 
-Esta copia omite registros, datos de migración, dependencias instaladas y configuración de producción. Requiere validación funcional y de seguridad antes del despliegue.
+La copia excluye credenciales, registros, datos de migración y dependencias instaladas. Requiere validación funcional y de seguridad antes de desplegarse.

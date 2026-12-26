@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://unpkg.com/bootstrap-table@1.18.3/dist/bootstrap-table.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+  <script src="https://unpkg.com/bootstrap-table@1.18.3/dist/bootstrap-table.min.js"></script>
+  <script
+    src="https://unpkg.com/bootstrap-table@1.18.3/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.18.3/extensions/filter-control/utils.min.js"></script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/login.css">
+  <title>BCONTROL V2.0 | ADMIN</title>
+</head>
+
+<body>
+  <nav class="navbar justify-content-center fixed-top mt-4 navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="#">
+      <img src="img/logo.png" width="30" height="30" alt="">
+      Bcontrol V2.0
+    </a>
+  </nav>
+
+  <div class="row gx-3 ">
+    <div class="col p-23">
+      <form action="/login" method="POST">
+        <div class="login-box">
+          <li class="nav-item btn submit-btn btn-dark btn-lg mt-3" type="button">
+            <a class="nav-link" href="/register">Agregar Nuevo Usuario</a>
+          </li>
+          <li class="nav-item btn submit-btn btn-dark btn-lg mt-3" type="button">
+            <a class="nav-link" href="/update">Actualizar Usuario</a>
+          </li>
+          <li class="nav-item btn submit-btn btn-dark btn-lg mt-3" type="button">
+            <a class="nav-link" href="/eliminar">Eliminar Usuario</a>
+          </li>
+        </div>
+    </div>
+  </div>
+
+</html>
